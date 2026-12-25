@@ -2,11 +2,12 @@
 
 **你的轻量常用命令与 AI Prompt 速查面板**
 
-零依赖、本地优先的 macOS 风格片段管理工具。项目采用「官网展示页 + 可用 Web 应用 + 离线包说明」结构，打开即用，也可一键固定到 macOS 程序坞（Dock）。
+零依赖、本地优先的 macOS 风格片段管理工具。项目采用「官网展示页 + 可用 Web 应用 + 自动化离线包」结构，打开即用，也可一键固定到 macOS 程序坞（Dock）。
 
 - **GitHub 仓库**：[https://github.com/2587593709/snippet-hub](https://github.com/2587593709/snippet-hub)
-- **官网地址（GitHub Pages 启用后）**：[https://2587593709.github.io/snippet-hub/](https://2587593709.github.io/snippet-hub/)
+- **官网地址**：[https://2587593709.github.io/snippet-hub/](https://2587593709.github.io/snippet-hub/)
 - **Web 应用直达**：[https://2587593709.github.io/snippet-hub/app/](https://2587593709.github.io/snippet-hub/app/)
+- **离线包直链**：[snippet-hub-web.zip](https://github.com/2587593709/snippet-hub/releases/latest/download/snippet-hub-web.zip)
 
 ## 启用 GitHub Pages
 
@@ -36,7 +37,7 @@
    open snippet-hub/app/index.html
    ```
 4. **Release 离线包**
-   - 可前往 [Releases](https://github.com/2587593709/snippet-hub/releases) 页面下载打包好的 `snippet-hub-web.zip` 解压即用（如需自动打包，可添加 `.github/workflows/release.yml`）。
+   - 直接下载最新自动构建的 [snippet-hub-web.zip](https://github.com/2587593709/snippet-hub/releases/latest/download/snippet-hub-web.zip)，解压后双击 `index.html` 即可离线使用。
 
 ## 项目目录结构
 
@@ -49,6 +50,9 @@
 │   ├── styles.css              # Web 应用样式（macOS 风格）
 │   ├── app.js                  # 片段管理逻辑与 localStorage 持久化
 │   └── manifest.webmanifest    # PWA 清单（用于添加到 macOS Dock）
+├── .github/
+│   └── workflows/
+│       └── release.yml         # 自动打包 snippet-hub-web.zip 并更新 latest Release
 ├── .gitignore
 └── README.md
 ```
