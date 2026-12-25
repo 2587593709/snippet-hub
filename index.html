@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+  <title>Snippet Hub — 你的轻量常用命令与 AI Prompt 速查面板</title>
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark" aria-hidden="true">⌘</span>
+        <span>Snippet Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#features">核心特性</a>
+        <a href="#install">下载与安装</a>
+        <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./app/index.html" class="btn-nav">打开 Web 版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="pill">零依赖 · 本地优先 · macOS 风格</span>
+        <h1>Snippet Hub</h1>
+        <p class="tagline">你的轻量常用命令与 AI Prompt 速查面板</p>
+        <p class="lead">
+          将高频 Git 命令、终端脚本、AI Prompt 与常用文本模板统一收纳。秒级检索、一键复制、支持 JSON 导入导出，也可直接固定到 macOS 程序坞作为桌面工具使用。
+        </p>
+        <div class="cta-row">
+          <a href="./app/index.html" class="btn primary">立即打开 Web 版</a>
+          <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer" class="btn secondary">查看 GitHub 仓库</a>
+        </div>
+      </div>
+
+      <div class="mockup-frame" aria-label="Snippet Hub 界面预览">
+        <div class="mockup-topbar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="mockup-title">Snippet Hub</span>
+        </div>
+        <div class="mockup-body">
+          <aside class="mockup-sidebar">
+            <div class="m-nav active"><span>全部</span><span class="m-count">6</span></div>
+            <div class="m-nav"><span>Git / 终端</span><span class="m-count">2</span></div>
+            <div class="m-nav"><span>AI Prompt</span><span class="m-count">2</span></div>
+            <div class="m-nav"><span>常用模板</span><span class="m-count">2</span></div>
+          </aside>
+          <div class="mockup-content">
+            <div class="m-search">🔍 搜索标题、内容或标签…</div>
+            <div class="m-card">
+              <div class="m-card-head">
+                <strong>Git 撤销上次提交（保留修改）</strong>
+                <span class="m-copy">复制</span>
+              </div>
+              <code>git reset --soft HEAD~1</code>
+              <div class="m-tags"><span>#git</span><span>#undo</span></div>
+            </div>
+            <div class="m-card">
+              <div class="m-card-head">
+                <strong>代码审查 Prompt</strong>
+                <span class="m-copy">复制</span>
+              </div>
+              <code>请作为资深工程师审查这段代码，指出潜在 Bug、边界条件和可维护性改进建议。</code>
+              <div class="m-tags"><span>#prompt</span><span>#review</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <div class="section-head">
+        <h2>专注高频效率，克制而不臃肿</h2>
+        <p>没有账号体系、没有云端强绑定，打开即用。</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="f-icon" aria-hidden="true">⚡</div>
+          <h3>秒搜与分类</h3>
+          <p>按「Git / 终端」「AI Prompt」「常用模板」归类管理，输入关键词实时匹配标题、正文与标签。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" aria-hidden="true">📋</div>
+          <h3>一键复制</h3>
+          <p>每条片段都配备一键复制按钮与轻提示反馈，配合等宽代码排版，复制粘贴准确无误。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" aria-hidden="true">💾</div>
+          <h3>本地优先与 JSON 备份</h3>
+          <p>数据默认保存在浏览器 <code>localStorage</code>，随时支持一键导出 / 导入 JSON 文件迁移备份。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" aria-hidden="true">🖥️</div>
+          <h3>支持固定到 macOS Dock</h3>
+          <p>内置 PWA 清单与浅色 / 深色模式自适应，可通过 Safari 或 Chrome 添加到程序坞独立运行。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section container">
+      <div class="section-head">
+        <h2>下载与安装方式</h2>
+        <p>三种轻量使用方式，按你的习惯自由选择。</p>
+      </div>
+
+      <div class="install-grid">
+        <article class="install-card">
+          <span class="step-badge">方式 01</span>
+          <h3>在线直接使用</h3>
+          <p>通过 GitHub Pages 部署仓库后，直接访问 <code>./app/</code> 即可在任意现代浏览器中使用，无需构建步骤。</p>
+          <a href="./app/index.html" class="card-link">前往 Web 应用 →</a>
+        </article>
+
+        <article class="install-card">
+          <span class="step-badge">方式 02</span>
+          <h3>固定为 macOS 桌面应用</h3>
+          <p>在 Safari 打开 <code>./app/</code> 后点击 <strong>文件 → 添加到程序坞…</strong>；或在 Chrome 中选择「将页面安装为应用」，即可像原生工具一样独立窗口启动。</p>
+          <span class="card-note">自动适配 macOS 浅色 / 深色外观</span>
+        </article>
+
+        <article class="install-card">
+          <span class="step-badge">方式 03</span>
+          <h3>本地离线运行</h3>
+          <p>Clone 仓库后双击 <code>app/index.html</code>，或从 GitHub Releases 下载打包好的 <code>snippet-hub-web.zip</code> 解压即用。</p>
+          <a href="https://github.com/2587593709/snippet-hub/releases" target="_blank" rel="noopener noreferrer" class="card-link">前往 Releases 页面 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Snippet Hub · 轻量级个人命令与 Prompt 速查面板</p>
+      <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

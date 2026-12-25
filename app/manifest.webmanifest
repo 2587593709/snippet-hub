@@ -1,0 +1,10 @@
+{
+  "name": "Snippet Hub",
+  "short_name": "Snippet Hub",
+  "description": "你的轻量常用命令与 AI Prompt 速查面板",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#0071e3",
+  "lang": "zh-CN"
+}

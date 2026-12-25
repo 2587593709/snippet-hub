@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Snippet Hub" />
+  <title>Snippet Hub</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="片段分类">
+      <div class="window-dots" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <a href="../index.html" class="brand" title="返回 Snippet Hub 官网">
+        <span class="brand-mark" aria-hidden="true">⌘</span>
+        <div>
+          <h1>Snippet Hub</h1>
+          <p class="subtitle">速查面板</p>
+        </div>
+      </a>
+
+      <nav class="nav-list" id="category-nav">
+        <button class="nav-item active" data-category="all" type="button">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span>全部</span>
+          <span class="badge" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-category="git" type="button">
+          <span class="nav-icon" aria-hidden="true">💻</span>
+          <span>Git / 终端</span>
+          <span class="badge" data-count="git">0</span>
+        </button>
+        <button class="nav-item" data-category="prompt" type="button">
+          <span class="nav-icon" aria-hidden="true">✨</span>
+          <span>AI Prompt</span>
+          <span class="badge" data-count="prompt">0</span>
+        </button>
+        <button class="nav-item" data-category="template" type="button">
+          <span class="nav-icon" aria-hidden="true">📄</span>
+          <span>常用模板</span>
+          <span class="badge" data-count="template">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button id="export-btn" class="btn-side" type="button">导出 JSON</button>
+        <button id="import-btn" class="btn-side" type="button">导入 JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+      </div>
+
+      <div class="sidebar-footer">
+        <p>本地存储 · 随时备份迁移</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <button id="menu-toggle" class="icon-btn" type="button" aria-label="打开侧边栏">☰</button>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索标题、内容或标签…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <button id="new-snippet-btn" class="btn primary" type="button">+ 新建片段</button>
+      </header>
+
+      <div class="content-head">
+        <h2 id="current-category-title">全部片段</h2>
+        <span class="muted" id="result-count">共 0 条</span>
+      </div>
+
+      <div class="snippets-grid" id="snippets-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <p>没有匹配的片段。试试调整搜索关键词，或点击右上角「新建片段」。</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Modal -->
+  <div class="modal-overlay hidden" id="snippet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">新建片段</h3>
+        <button id="modal-close-btn" class="icon-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <form id="snippet-form" class="modal-form">
+        <label class="field">
+          <span>标题</span>
+          <input id="snippet-title" type="text" placeholder="例如：Git 撤销上次提交" required />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>分类</span>
+            <select id="snippet-category">
+              <option value="git">Git / 终端</option>
+              <option value="prompt">AI Prompt</option>
+              <option value="template">常用模板</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>标签（逗号分隔）</span>
+            <input id="snippet-tags" type="text" placeholder="例如：git, undo" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>内容</span>
+          <textarea id="snippet-content" rows="7" placeholder="粘贴常用命令、AI Prompt 或文本模板…" required></textarea>
+        </label>
+
+        <div class="modal-footer">
+          <button id="modal-cancel-btn" class="btn secondary" type="button">取消</button>
+          <button class="btn primary" type="submit">保存片段</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
