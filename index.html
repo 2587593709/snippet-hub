@@ -35,7 +35,8 @@
         </p>
         <div class="cta-row">
           <a href="./app/index.html" class="btn primary">立即打开 Web 版</a>
-          <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer" class="btn secondary">查看 GitHub 仓库</a>
+          <a href="https://github.com/2587593709/snippet-hub/releases/latest/download/snippet-hub-web.zip" class="btn secondary">下载离线包 (.zip)</a>
+          <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer" class="btn ghost">查看 GitHub 仓库</a>
         </div>
       </div>
 
@@ -131,7 +132,7 @@
           <span class="step-badge">方式 03</span>
           <h3>本地离线运行</h3>
           <p>Clone 仓库后双击 <code>app/index.html</code>，或直接下载自动构建的 <code>snippet-hub-web.zip</code> 解压即用。</p>
-          <a href="https://github.com/2587593709/snippet-hub/releases/latest/download/snippet-hub-web.zip" class="card-link">直接下载离线包 (.zip) →</a>
+          <a href="https://github.com/2587593709/snippet-hub/releases/latest/download/snippet-hub-web.zip" class="card-btn">直接下载离线包 (.zip)</a>
         </article>
       </div>
     </section>
@@ -143,5 +144,39 @@
       <a href="https://github.com/2587593709/snippet-hub" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      let highlightTimer;
+
+      function highlightSection(target) {
+        if (!target) return;
+        document.querySelectorAll(".section-highlight").forEach((el) => {
+          el.classList.remove("section-highlight");
+        });
+        // Force reflow so clicking the same anchor replays the animation
+        void target.offsetWidth;
+        target.classList.add("section-highlight");
+        clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => {
+          target.classList.remove("section-highlight");
+        }, 1200);
+      }
+
+      document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const hash = link.getAttribute("href");
+          const target = hash ? document.querySelector(hash) : null;
+          if (!target) return;
+          event.preventDefault();
+          if (history.replaceState) {
+            history.replaceState(null, "", hash);
+          }
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          highlightSection(target);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
